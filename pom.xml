@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>no.skatt</groupId>
+    <artifactId>norwegian-invoice-ocr</artifactId>
+    <version>1.0.0</version>
+    <packaging>jar</packaging>
+
+    <name>norwegian-invoice-ocr</name>
+    <description>
+        Norwegian invoice field extraction rules for Java.
+
+        A zero-dependency library that provides:
+          - Production-tested keyword weight tables for matching Norwegian invoice fields
+            (invoice number, invoice date, due date, amount, bank account, KID reference)
+          - Amount parser handling all Norwegian/European number formats (8.431,50 / 8,431.50 / 8 431,50)
+          - Date parser for 14+ date formats found on real Norwegian invoices, including
+            Norwegian, English, Spanish and German month names
+          - KID (Kundeidentifikasjonsnummer) validator with Mod10 and Mod11 check digits
+          - Bank account formatter and Norwegian organisation number validator
+          - Invoice type classifier (Faktura / Kreditnota / Bank / Diverse)
+
+        Designed to work with any OCR backend — AWS Textract, Google Vision, Azure DI,
+        or even hand-typed text. Bring your own OCR blocks; this library matches them.
+
+        Built on keyword rules extracted from a production Norwegian accounting platform
+        (10k+ invoices processed). The keyword tables are easily extensible via JSON config.
+    </description>
+    <url>https://github.com/your-org/norwegian-invoice-ocr</url>
+
+    <licenses>
+        <license>
+            <name>Apache License 2.0</name>
+            <url>https://www.apache.org/licenses/LICENSE-2.0</url>
+        </license>
+    </licenses>
+
+    <properties>
+        <java.version>17</java.version>
+        <maven.compiler.source>17</maven.compiler.source>
+        <maven.compiler.target>17</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    </properties>
+
+    <dependencies>
+        <!-- Zero mandatory runtime dependencies.
+             Jackson is optional — the library works without it if you load rules
+             from the built-in defaults rather than a JSON file. -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.16.1</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Lombok for boilerplate reduction -->
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <version>1.18.30</version>
+            <optional>true</optional>
+        </dependency>
+
+        <!-- Test -->
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <version>5.10.1</version>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.assertj</groupId>
+            <artifactId>assertj-core</artifactId>
+            <version>3.24.2</version>
+            <scope>test</scope>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.1.2</version>
+            </plugin>
+        </plugins>
+    </build>
+</project>
